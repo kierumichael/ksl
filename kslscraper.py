@@ -1,0 +1,41 @@
+import requests, time, os, json
+from bs4 import BeautifulSoup
+
+s = requests.Session()
+base = "https://www.ksldictionary.com"
+os.makedirs("ksl/videos", exist_ok=True)
+
+r = s.get(f"{base}/dictionary")
+soup = BeautifulSoup(r.text, "html.parser")
+links = [a["href"] for a in soup.select("a[href*='/dictionary/sign/']")][:10]
+
+manifest = []
+for i, href in enumerate(links):
+    r = s.get(f"{base}{href}")
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    word = soup.select_one("h1")
+    word = word.text.strip() if word else f"sign_{i}"
+
+    src = soup.select_one("video source")
+    if not src:
+        print(f"[{i}] {word} — no video, skipping")
+        continue
+    video_url = f"{base}{src['src']}"
+
+    vr = s.get(video_url, stream=True)
+    with open(f"ksl/videos/{i:05d}.mp4", "wb") as f:
+        for chunk in vr.iter_content(65536):
+            f.write(chunk)
+
+    manifest.append({
+        "id": i,
+        "word": word,
+        "video": f"videos/{i:05d}.mp4",
+        "source_url": f"{base}{href}"
+    })
+    print(f"[{i+1}/10] {word}")
+    time.sleep(0.5)
+
+with open("ksl/manifest.json", "w") as f:
+    json.dump(manifest, f, indent=2)   
