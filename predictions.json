@@ -1,0 +1,52 @@
+[
+  {
+    "id": 0,
+    "true": "A",
+    "pred": "A"
+  },
+  {
+    "id": 1,
+    "true": "A lot",
+    "pred": "A lot"
+  },
+  {
+    "id": 2,
+    "true": "Abandon",
+    "pred": "Abandon"
+  },
+  {
+    "id": 3,
+    "true": "Abashed",
+    "pred": "Abashed"
+  },
+  {
+    "id": 4,
+    "true": "Abel",
+    "pred": "Abel"
+  },
+  {
+    "id": 5,
+    "true": "Ability",
+    "pred": "Able"
+  },
+  {
+    "id": 6,
+    "true": "Able",
+    "pred": "Able"
+  },
+  {
+    "id": 7,
+    "true": "Abolish",
+    "pred": "Abolition"
+  },
+  {
+    "id": 8,
+    "true": "Abolition",
+    "pred": "Abolition"
+  },
+  {
+    "id": 9,
+    "true": "Abort",
+    "pred": "Abort"
+  }
+]
